@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    ahu_analytics_job:
+      name: ahu_ml_pipeline
+
+      tasks:
+        - task_key: data_ingestion
+          notebook_task:
+            notebook_path: ../notebooks/01_data_ingestion.py
+
+        - task_key: feature_engineering
+          depends_on:
+            - task_key: data_ingestion
+          notebook_task:
+            notebook_path: ../notebooks/02_feature_engineering.py
+
+        - task_key: train_model
+          depends_on:
+            - task_key: feature_engineering
+          notebook_task:
+            notebook_path: ../notebooks/03_train_model.py
+
+        - task_key: evaluate_model
+          depends_on:
+            - task_key: train_model
+          notebook_task:
+            notebook_path: ../notebooks/04_evaluate_model.py
+
+        - task_key: batch_inference
+          depends_on:
+            - task_key: evaluate_model
+          notebook_task:
+            notebook_path: ../notebooks/05_batch_inference.py.ipynb

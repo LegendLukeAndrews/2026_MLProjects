@@ -1,3 +1,5 @@
+# Databricks notebook source
+
 dbutils.widgets.text("catalog","ahu_catalog")
 dbutils.widgets.text("schema","analytics")
 

@@ -1,0 +1,11 @@
+bundle:
+  name: ahu-analytics-mlops
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-4a3a58bd-437e.cloud.databricks.com

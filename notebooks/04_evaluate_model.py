@@ -1,5 +1,9 @@
 # Databricks notebook source
 
+print("=" * 60)
+print("Evaluating Model")
+print("=" * 60)
+
 dbutils.widgets.text("catalog","ahu_catalog")
 dbutils.widgets.text("schema","analytics")
 
@@ -69,9 +73,9 @@ r2 = r2_score(
     predictions
 )
 
-print("RMSE:", rmse)
-print("MAE :", mae)
-print("R2  :", r2)
+print(f"RMSE : {rmse}")
+print(f"MAE : {mae}")
+print("R2  : {r2}")
 
 #Feature importance
 importance_df = pd.DataFrame({
@@ -109,3 +113,4 @@ results_spark.write.mode(
 ).saveAsTable(
     f"{catalog}.{schema}.predictions"
 )
+print("Evaluation Completed Successfully")

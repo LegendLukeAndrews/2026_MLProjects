@@ -1,11 +1,12 @@
 # Databricks notebook source
 
+print("=" * 60)
+print("Starting Model Training")
+print("=" * 60)
+
 import mlflow
 import mlflow.sklearn
 from mlflow.models import infer_signature
-
-
-
 
 dbutils.widgets.text("catalog","ahu_catalog")
 dbutils.widgets.text("schema","analytics")
@@ -22,6 +23,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error
 
+print("Loading feature table...")
 df = spark.read.table(
     f"{catalog}.{schema}.sensor_features"
 )
@@ -48,6 +50,8 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
+print("Training Random Forest model...")
+
 with mlflow.start_run():
 
     model = RandomForestRegressor(
@@ -67,6 +71,7 @@ with mlflow.start_run():
     ) ** 0.5
 
     print("RMSE:", rmse)
+    print(f"RMSE : {rmse:.4f}")
 
     mlflow.log_metric("rmse", rmse)
 
@@ -81,3 +86,6 @@ with mlflow.start_run():
     signature = signature,
     registered_model_name=f"{catalog}.{schema}.ahu_energy_forecast_model"
     )
+    
+    print("Saving model to MLflow...")
+    print("Training Completed Successfully")
